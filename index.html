@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hanya Project — Video Editing & Motion Design</title>
+
+  <!-- Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --blue:#274C9A;
+      --teal:#10C6A6;
+      --ink:#0B1220;
+      --muted:#5B667A;
+      --bg:#ffffff;
+      --card:#ffffff;
+      --line:rgba(14, 28, 55, 0.10);
+      --shadow: 0 16px 40px rgba(10, 18, 32, 0.10);
+      --radius: 18px;
+      --radius-lg: 26px;
+
+      --grad: linear-gradient(135deg, var(--blue) 0%, var(--teal) 100%);
+      --grad-soft: radial-gradient(900px 420px at 20% 0%, rgba(39,76,154,0.16) 0%, transparent 60%),
+                   radial-gradient(900px 420px at 80% 20%, rgba(16,198,166,0.14) 0%, transparent 55%);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        var(--grad-soft),
+        #fff;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{
+      width:min(1120px, calc(100% - 40px));
+      margin:0 auto;
+    }
+
+    /* Header */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.72);
+      border-bottom: 1px solid rgba(14, 28, 55, 0.06);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 0;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+      letter-spacing:-0.2px;
+    }
+    .logo{
+      width:38px;
+      height:38px;
+      border-radius: 14px;
+      background: var(--grad);
+      box-shadow: 0 10px 24px rgba(39,76,154,0.20);
+      position: relative;
+      overflow: hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: rgba(255,255,255,0.18);
+      transform: rotate(25deg);
+    }
+
+    nav ul{
+      margin:0;
+      padding:0;
+      list-style:none;
+      display:flex;
+      gap:18px;
+      align-items:center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    nav a{
+      font-size:14px;
+      color: rgba(11,18,32,0.78);
+      padding:10px 10px;
+      border-radius: 12px;
+      transition: 150ms ease;
+    }
+    nav a:hover{
+      background: rgba(39,76,154,0.07);
+      color: rgba(11,18,32,0.95);
+    }
+
+    /* Buttons */
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      height:44px;
+      padding:0 16px;
+      border-radius: 14px;
+      font-weight:600;
+      font-size:14px;
+      border:1px solid transparent;
+      transition: 160ms ease;
+      white-space:nowrap;
+      cursor:pointer;
+    }
+    .btn-primary{
+      background: var(--grad);
+      color:white;
+      box-shadow: 0 14px 30px rgba(39,76,154,0.22);
+    }
+    .btn-primary:hover{ transform: translateY(-1px); box-shadow: 0 18px 38px rgba(39,76,154,0.26); }
+    .btn-ghost{
+      background: rgba(255,255,255,0.75);
+      border-color: rgba(14, 28, 55, 0.12);
+      color: rgba(11,18,32,0.88);
+    }
+    .btn-ghost:hover{ transform: translateY(-1px); background:#fff; }
+
+    /* Sections */
+    section{ padding: 84px 0; }
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom: 18px;
+    }
+    .kicker{
+      font-size:12px;
+      letter-spacing:0.14em;
+      text-transform:uppercase;
+      color: rgba(91,102,122,0.85);
+    }
+    h1,h2,h3{margin:0}
+    h2{
+      font-size: 32px;
+      letter-spacing:-0.6px;
+      line-height:1.15;
+    }
+    p{
+      margin:0;
+      color: var(--muted);
+      line-height:1.8;
+      font-size: 15px;
+    }
+
+    /* Cards */
+    .card{
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(14, 28, 55, 0.09);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(10, 18, 32, 0.06);
+    }
+
+    /* Hero */
+    .hero{
+      padding: 78px 0 44px;
+    }
+    .hero-wrap{
+      display:grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+    .hero-main{
+      padding: 34px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.74) 100%);
+      border: 1px solid rgba(14, 28, 55, 0.10);
+      position: relative;
+      overflow:hidden;
+    }
+    .hero-main:before{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      background:
+        radial-gradient(780px 360px at 18% 0%, rgba(39,76,154,0.22) 0%, transparent 55%),
+        radial-gradient(780px 360px at 90% 30%, rgba(16,198,166,0.18) 0%, transparent 55%);
+      pointer-events:none;
+    }
+    .hero-main > *{ position:relative; z-index:1; }
+
+    .hero h1{
+      font-size: 46px;
+      line-height:1.12;
+      letter-spacing:-1px;
+      margin: 6px 0 12px;
+    }
+    .hero p{
+      font-size: 16px;
+      max-width: 62ch;
+    }
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top: 18px;
+    }
+
+    .hero-side{
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+    }
+    .stat{
+      padding: 18px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(14, 28, 55, 0.09);
+    }
+    .stat strong{
+      display:block;
+      font-size: 18px;
+      letter-spacing:-0.4px;
+    }
+    .pill{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      border:1px solid rgba(14, 28, 55, 0.10);
+      background: rgba(255,255,255,0.72);
+      border-radius: 999px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: rgba(11,18,32,0.78);
+      width: fit-content;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:99px;background: var(--grad);
+      box-shadow: 0 8px 18px rgba(39,76,154,0.22);
+    }
+
+    /* CTA band */
+    .cta-band{
+      margin-top: 22px;
+      padding: 18px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(39,76,154,0.10), rgba(16,198,166,0.10));
+      border: 1px solid rgba(14, 28, 55, 0.08);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .cta-band p{ margin:0; }
+
+    /* About */
+    .about-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .about-card{
+      padding: 22px;
+    }
+    .tools{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 12px;
+    }
+    .tag{
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(14, 28, 55, 0.10);
+      background: rgba(255,255,255,0.75);
+      color: rgba(11,18,32,0.78);
+    }
+
+    /* Services */
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .service{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+      min-height: 150px;
+    }
+    .service .icon{
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(39,76,154,0.20), rgba(16,198,166,0.18));
+      border: 1px solid rgba(14, 28, 55, 0.08);
+      display:grid;
+      place-items:center;
+      font-weight: 700;
+      color: rgba(11,18,32,0.78);
+    }
+    .service h3{
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    /* Portfolio (client sliders) */
+    .client{
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+    }
+    .client-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 14px;
+      flex-wrap:wrap;
+      margin-bottom: 12px;
+    }
+    .client h3{
+      font-size: 18px;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+
+    .slider{
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(14, 28, 55, 0.08);
+      background: rgba(255,255,255,0.65);
+    }
+    .track{
+      display:flex;
+      transition: transform 380ms ease;
+      will-change: transform;
+    }
+    .slide{
+      min-width: 100%;
+      padding: 16px;
+      display:grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .thumb{
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(39,76,154,0.20), rgba(16,198,166,0.16));
+      border: 1px solid rgba(14, 28, 55, 0.10);
+      height: 180px;
+      position: relative;
+      overflow:hidden;
+    }
+    .thumb:after{
+      content:"";
+      position:absolute;
+      inset:-60%;
+      background: rgba(255,255,255,0.12);
+      transform: rotate(20deg);
+    }
+    .slide h4{
+      margin: 0 0 6px;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+    .slide p{ margin:0 0 12px; }
+    .slider-controls{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      margin-top: 10px;
+    }
+    .btn-mini{
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+    .dots{
+      display:flex;
+      gap: 8px;
+      align-items:center;
+    }
+    .dotBtn{
+      width: 8px; height: 8px;
+      border-radius: 99px;
+      background: rgba(91,102,122,0.35);
+      border: none;
+      cursor: pointer;
+      padding:0;
+    }
+    .dotBtn.active{
+      width: 20px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+    }
+
+    /* Pricing */
+    .pricing-grid{
+      display:grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .price{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+    }
+    .price h3{font-size: 16px; letter-spacing:-0.2px}
+    .money{
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing:-0.4px;
+      color: rgba(11,18,32,0.92);
+    }
+    .money small{ font-weight:600; color: rgba(91,102,122,0.85); font-size: 13px; }
+    .note{
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(39,76,154,0.08), rgba(16,198,166,0.08));
+      border: 1px solid rgba(14, 28, 55, 0.08);
+    }
+
+    /* Achievements */
+    .ach-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .ach{
+      padding: 18px;
+    }
+    .ach strong{
+      display:block;
+      margin-bottom: 6px;
+      letter-spacing:-0.2px;
+    }
+
+    /* Contact */
+    .contact-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+      align-items: start;
+    }
+    .contact-card{ padding: 22px; }
+    .links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 12px;
+    }
+    .link-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(14, 28, 55, 0.10);
+      background: rgba(255,255,255,0.75);
+      font-weight: 600;
+      font-size: 13px;
+      color: rgba(11,18,32,0.82);
+      transition: 160ms ease;
+    }
+    .link-btn:hover{ transform: translateY(-1px); background:#fff; }
+
+    footer{
+      padding: 30px 0 56px;
+      color: rgba(91,102,122,0.85);
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-wrap{ grid-template-columns: 1fr; }
+      .about-grid{ grid-template-columns: 1fr; }
+      .grid-3{ grid-template-columns: 1fr 1fr; }
+      .pricing-grid{ grid-template-columns: 1fr 1fr; }
+      .slide{ grid-template-columns: 1fr; }
+      .thumb{ height: 200px; }
+      .contact-grid{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px){
+      section{ padding: 64px 0; }
+      .hero h1{ font-size: 34px; }
+      nav ul{ gap: 8px; }
+      .grid-3{ grid-template-columns: 1fr; }
+      .pricing-grid{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            Hanya Project<br>
+            <span style="font-weight:500; font-size:12px; color:rgba(91,102,122,0.85)">Video Editing & Motion Design</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-wrap">
+          <div class="hero-main card">
+            <div class="kicker">Minimal • Professional • Agency Look</div>
+            <h1>Hanya Project — Creative Video Editing & Motion Design</h1>
+            <p>Helping brands and creators tell powerful visual stories with engaging and professional video editing.</p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#portfolio">View Portfolio</a>
+              <a class="btn btn-ghost" href="#contact">Contact Me</a>
+            </div>
+
+            <div class="cta-band">
+              <p><strong style="color:rgba(11,18,32,0.92)">Fast workflow.</strong> Clean storytelling. Consistent quality.</p>
+              <a class="btn btn-primary btn-mini" href="#pricing">See Pricing</a>
+            </div>
+          </div>
+
+          <aside class="hero-side">
+            <div class="pill"><span class="dot"></span> Available for projects</div>
+            <div class="stat">
+              <strong>Studio Focus</strong>
+              <p>Video editing, motion graphics, and social-first content built for retention and clarity.</p>
+            </div>
+            <div class="stat">
+              <strong>Working Style</strong>
+              <p>Efficient workflow, structured revisions, and reliable delivery timelines.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">About</div>
+            <h2>Story-driven editing with a clean, efficient workflow</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card card">
+            <p>
+              Hi, I’m <strong style="color:rgba(11,18,32,0.92)">Reza Sulistiawan</strong>, the editor behind Hanya Project.
+              I focus on clear storytelling, strong pacing, and polished motion details.
+              My workflow is built for speed without sacrificing quality, so you get consistent results and smooth collaboration.
+            </p>
+          </div>
+
+          <div class="about-card card">
+            <strong style="display:block; margin-bottom:10px; letter-spacing:-0.2px;">Tools I use</strong>
+            <div class="tools" aria-label="Tools list">
+              <span class="tag">Premiere Pro</span>
+              <span class="tag">After Effects</span>
+              <span class="tag">Photoshop</span>
+              <span class="tag">Illustrator</span>
+              <span class="tag">Canva</span>
+              <span class="tag">CapCut</span>
+            </div>
+
+            <div class="note" style="margin-top:14px">
+              <p style="margin:0"><strong style="color:rgba(11,18,32,0.92)">CTA:</strong> Want content that looks premium and performs better? Let’s talk.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Services</div>
+            <h2>Built for creators, brands, and teams</h2>
+          </div>
+          <a class="btn btn-ghost" href="#contact">Request a Quote</a>
+        </div>
+
+        <div class="grid-3">
+          <div class="service card">
+            <div class="icon">VE</div>
+            <h3>Video Editing (YouTube)</h3>
+            <p>Story structure, pacing, audio cleanup, and polished finishing for long-form content.</p>
+          </div>
+
+          <div class="service card">
+            <div class="icon">SF</div>
+            <h3>Short-Form Editing (Reels/TikTok/Shorts)</h3>
+            <p>Retention-first cuts, subtitles, motion accents, and punchy rhythm.</p>
+          </div>
+
+          <div class="service card">
+            <div class="icon">MG</div>
+            <h3>Motion Graphics / Explainer</h3>
+            <p>Clean visuals to clarify ideas, highlight value, and improve viewer understanding.</p>
+          </div>
+
+          <div class="service card">
+            <div class="icon">2D</div>
+            <h3>2D Animation</h3>
+            <p>Simple, stylish animation for brand storytelling and product communication.</p>
+          </div>
+
+          <div class="service card">
+            <div class="icon">CV</div>
+            <h3>Corporate Video Editing</h3>
+            <p>Professional edits for presentations, events, internal comms, and marketing.</p>
+          </div>
+
+          <div class="service card">
+            <div class="icon">SM</div>
+            <h3>Social Media Visuals</h3>
+            <p>Templates, clips, and visuals aligned with your brand tone and consistency.</p>
+          </div>
+        </div>
+
+        <div class="cta-band" style="margin-top:18px">
+          <p><strong style="color:rgba(11,18,32,0.92)">CTA:</strong> Tell me your goal and I’ll recommend the best editing approach.</p>
+          <a class="btn btn-primary btn-mini" href="#contact">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Portfolio</div>
+            <h2>Portfolio by Clients</h2>
+          </div>
+        </div>
+
+        <!-- Client: Mr Klik -->
+        <div class="client card">
+          <div class="client-top">
+            <div>
+              <h3>Mr Klik</h3>
+              <p>High-energy edits with clean motion accents to improve clarity and keep viewers engaged.</p>
+            </div>
+          </div>
+          <div class="slider" data-slider="mrklik">
+            <div class="track">
+              <div class="slide">
+                <div class="thumb" role="img" aria-label="Project thumbnail placeholder"></div>
+                <div>
+                  <h4>Campaign Edit — Product Highlight</h4>
+                  <p>Highlight: Faster pacing + clearer on-screen messaging.</p>
+                  <a class="btn btn-primary" href="#" aria-label="View project">View Project</a>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="thumb" role="img" aria-label="Project thumbnail placeholder"></div>
+                <div>
+                  <h4>YouTube Episode — Story Cut</h4>
+                  <p>Highlight: Cleaner structure and improved watch flow.</p>
+                  <a class="btn btn-primary" href="#" aria-label="View project">View Project</a>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="thumb" role="img" aria-label="Project thumbnail placeholder"></div>
+                <div>
+                  <h4>Shorts Pack — Social Series</h4>
+                  <p>Highlight: Hook-first intros + subtitle styling.</p>
+                  <a class="btn btn-primary" href="#" aria-label="View project">View Project</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slider-controls">
+            <button class="btn btn-ghost btn-mini" data-prev="mrklik">Prev</button>
+            <div class="dots" data-dots="mrklik"></div>
+            <button class="btn btn-ghost btn-mini" data-next="mrklik">Next</button>
+          </div>
+        </div>
+
+        <!-- Client: Parama Suteja -->
+        <div class="client card">
+          <div class="client-top">
+            <div>
+              <h3>Parama Suteja</h3>
+              <p>Elegant motion design and clean editorial decisions for a premium, modern feel.</p>
+            </div>
+          </div>
+          <div class="slider" data-slider="parama">
+            <div class="track">
+              <div class="slide">
+                <div class="thumb" role="img" aria-label="Project thumbnail placeholder"></div>
+                <div>
+                  <h4>Brand Reel — Visual Story</h4>
+                  <p>Highlight: Smooth transitions + consistent color mood.</p>
+                  <a class="btn btn-primary" href="#">View Project</a>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="thumb" role="img" aria-label="Project thumbnail placeholder"></div>
+                <div>
+                  <h4>Motion Intro — Signature</h4>
+                  <p>Highlight: Simple shapes + modern typography timing.</p>
+                  <a class="btn btn-primary" href="#">View Project</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slider-controls">
+            <button class="btn btn-ghost btn-mini" data-prev="parama">Prev</button>
+            <div class="dots" data-dots="parama"></div>
+            <button class="btn btn-ghost btn-mini" data-next="parama">Next</button>
+          </div>
+        </div>
+
+        <!-- Client: Kiddu -->
+        <div class="client card">
+          <div class="client-top">
+            <div>
+              <h3>Kiddu</h3>
+              <p>Fast, friendly edits optimized for short-form retention and repeatable publishing.</p>
+            </div>
+          </div>
+          <div class="slider" data-slider="kiddu">
+            <div class="track">
+              <div class="slide">
+                <div class="thumb" role="img" aria-label="Project thumbnail placeholder"></div>
+                <div>
+                  <h4>Shorts — Hook & Punchline</h4>
+                  <p>Highlight: Captions that support the story, not distract from it.</p>
+                  <a class="btn btn-primary" href="#">View Project</a>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="thumb" role="img" aria-label="Project thumbnail placeholder"></div>
+                <div>
+                  <h4>Reels — Trend Adaptation</h4>
+                  <p>Highlight: Clean pacing + on-brand transitions.</p>
+                  <a class="btn btn-primary" href="#">View Project</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slider-controls">
+            <button class="btn btn-ghost btn-mini" data-prev="kiddu">Prev</button>
+            <div class="dots" data-dots="kiddu"></div>
+            <button class="btn btn-ghost btn-mini" data-next="kiddu">Next</button>
+          </div>
+        </div>
+
+        <!-- Client: TokenMinds -->
+        <div class="client card">
+          <div class="client-top">
+            <div>
+              <h3>TokenMinds</h3>
+              <p>Corporate-ready edits with clear messaging, clean motion, and professional finishing.</p>
+            </div>
+          </div>
+          <div class="slider" data-slider="tokenminds">
+            <div class="track">
+              <div class="slide">
+                <div class="thumb" role="img" aria-label="Project thumbnail placeholder"></div>
+                <div>
+                  <h4>Explainer — Product Overview</h4>
+                  <p>Highlight: Motion graphics that simplify complex points.</p>
+                  <a class="btn btn-primary" href="#">View Project</a>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="thumb" role="img" aria-label="Project thumbnail placeholder"></div>
+                <div>
+                  <h4>Corporate Cut — Event Recap</h4>
+                  <p>Highlight: Structured narrative and clean audio polish.</p>
+                  <a class="btn btn-primary" href="#">View Project</a>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="thumb" role="img" aria-label="Project thumbnail placeholder"></div>
+                <div>
+                  <h4>Social Clips — Announcement Pack</h4>
+                  <p>Highlight: Consistent brand visuals across multiple deliverables.</p>
+                  <a class="btn btn-primary" href="#">View Project</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slider-controls">
+            <button class="btn btn-ghost btn-mini" data-prev="tokenminds">Prev</button>
+            <div class="dots" data-dots="tokenminds"></div>
+            <button class="btn btn-ghost btn-mini" data-next="tokenminds">Next</button>
+          </div>
+        </div>
+
+        <!-- Client: Ku Creatives -->
+        <div class="client card">
+          <div class="client-top">
+            <div>
+              <h3>Ku Creatives</h3>
+              <p>Visual-first editing and motion details to keep the final output clean and agency-ready.</p>
+            </div>
+          </div>
+          <div class="slider" data-slider="kucreatives">
+            <div class="track">
+              <div class="slide">
+                <div class="thumb" role="img" aria-label="Project thumbnail placeholder"></div>
+                <div>
+                  <h4>Showreel — Studio Highlights</h4>
+                  <p>Highlight: Smooth rhythm + clean typography motion.</p>
+                  <a class="btn btn-primary" href="#">View Project</a>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="thumb" role="img" aria-label="Project thumbnail placeholder"></div>
+                <div>
+                  <h4>Brand Assets — Social Visuals</h4>
+                  <p>Highlight: Consistent look across formats and sizes.</p>
+                  <a class="btn btn-primary" href="#">View Project</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slider-controls">
+            <button class="btn btn-ghost btn-mini" data-prev="kucreatives">Prev</button>
+            <div class="dots" data-dots="kucreatives"></div>
+            <button class="btn btn-ghost btn-mini" data-next="kucreatives">Next</button>
+          </div>
+        </div>
+
+        <div class="cta-band" style="margin-top:18px">
+          <p><strong style="color:rgba(11,18,32,0.92)">CTA:</strong> Want to see more examples? I can share a curated selection.</p>
+          <a class="btn btn-primary btn-mini" href="#contact">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Pricing</div>
+            <h2>Simple packages, flexible scope</h2>
+          </div>
+          <a class="btn btn-ghost" href="#contact">Ask for Availability</a>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price card">
+            <h3>Basic</h3>
+            <div class="money">Rp 50.000 <small>/min — $3/min</small></div>
+            <p>Clean edit, pacing, and essential polish for straightforward content.</p>
+          </div>
+
+          <div class="price card">
+            <h3>Advanced</h3>
+            <div class="money">Rp 100.000 <small>/min — $7/min</small></div>
+            <p>Enhanced storytelling, stronger sound polish, and refined motion accents.</p>
+          </div>
+
+          <div class="price card">
+            <h3>Shorts</h3>
+            <div class="money">Rp 100.000 <small>/video — $7</small></div>
+            <p>Retention-first short-form edit with captions and punchy timing.</p>
+          </div>
+
+          <div class="price card">
+            <h3>Monthly</h3>
+            <div class="money">Rp 4.000.000 <small>— $259</small></div>
+            <p>Ongoing edits for consistent publishing and faster turnaround.</p>
+          </div>
+
+          <div class="price card">
+            <h3>Premium</h3>
+            <div class="money">Rp 7.000.000 <small>— $449</small></div>
+            <p>High-touch collaboration for brands with frequent deliverables.</p>
+          </div>
+        </div>
+
+        <div class="note">
+          <p><strong style="color:rgba(11,18,32,0.92)">Note:</strong> Flexible pricing depending on project complexity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Achievements</div>
+            <h2>Quality that supports growth</h2>
+          </div>
+        </div>
+
+        <div class="ach-grid">
+          <div class="ach card">
+            <strong>Best Motion Graphics 2021</strong>
+            <p>Awarded for motion design quality and visual clarity.</p>
+          </div>
+          <div class="ach card">
+            <strong>Helped multiple channels grow significantly</strong>
+            <p>Improved retention and consistency with a structured editing workflow.</p>
+          </div>
+        </div>
+
+        <div class="cta-band" style="margin-top:18px">
+          <p><strong style="color:rgba(11,18,32,0.92)">CTA:</strong> If you want cleaner storytelling and better engagement, let’s build it.</p>
+          <a class="btn btn-primary btn-mini" href="#contact">Start a Project</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Contact</div>
+            <h2>Let’s discuss your project</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card card">
+            <strong style="display:block; margin-bottom:10px; letter-spacing:-0.2px;">Email</strong>
+            <p>
+              <a class="link-btn" href="mailto:rezza316@gmail.com">rezza316@gmail.com</a>
+            </p>
+
+            <div style="margin-top:14px">
+              <strong style="display:block; margin-bottom:10px; letter-spacing:-0.2px;">WhatsApp</strong>
+              <!-- Replace with your real WhatsApp number in international format, without +, spaces, or dashes -->
+              <a class="btn btn-primary" href="https://wa.me/6280000000000" target="_blank" rel="noreferrer">
+                WhatsApp Me
+              </a>
+              <p style="margin-top:10px; font-size:13px;">Update the number in the link: <code style="background:rgba(14,28,55,0.06); padding:2px 8px; border-radius:10px;">wa.me/6280000000000</code></p>
+            </div>
+          </div>
+
+          <div class="contact-card card">
+            <strong style="display:block; margin-bottom:10px; letter-spacing:-0.2px;">Links</strong>
+            <p>Share references, briefs, or inspiration. I’ll respond with a clear plan and timeline.</p>
+            <div class="links">
+              <!-- Replace # with your real URLs -->
+              <a class="link-btn" href="#" target="_blank" rel="noreferrer">Behance</a>
+              <a class="link-btn" href="#" target="_blank" rel="noreferrer">Google Drive</a>
+              <a class="link-btn" href="#" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+
+            <div class="note" style="margin-top:14px">
+              <p style="margin:0"><strong style="color:rgba(11,18,32,0.92)">CTA:</strong> Send your footage length, references, and deadline. I’ll quote quickly.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;">
+          <div>© <span id="year"></span> Hanya Project — Reza Sulistiawan</div>
+          <a href="#top" class="link-btn">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple slider system for each client
+    const sliders = new Map();
+
+    function setupSlider(key){
+      const root = document.querySelector(`[data-slider="${key}"]`);
+      if(!root) return;
+
+      const track = root.querySelector('.track');
+      const slides = Array.from(track.children);
+      const dotsWrap = document.querySelector(`[data-dots="${key}"]`);
+
+      let index = 0;
+
+      // Build dots
+      dotsWrap.innerHTML = "";
+      slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.className = 'dotBtn' + (i === 0 ? ' active' : '');
+        b.setAttribute('aria-label', `Go to slide ${i+1}`);
+        b.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(b);
+      });
+
+      const dots = Array.from(dotsWrap.querySelectorAll('.dotBtn'));
+
+      function render(){
+        track.style.transform = `translateX(${-index * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      }
+      function goTo(i){
+        index = (i + slides.length) % slides.length;
+        render();
+      }
+      function next(){ goTo(index + 1); }
+      function prev(){ goTo(index - 1); }
+
+      // Buttons
+      const prevBtn = document.querySelector(`[data-prev="${key}"]`);
+      const nextBtn = document.querySelector(`[data-next="${key}"]`);
+      prevBtn?.addEventListener('click', prev);
+      nextBtn?.addEventListener('click', next);
+
+      // Optional: auto-play (gentle)
+      let timer = setInterval(next, 6500);
+      root.addEventListener('mouseenter', () => clearInterval(timer));
+      root.addEventListener('mouseleave', () => timer = setInterval(next, 6500));
+
+      // Touch swipe
+      let startX = 0, dx = 0;
+      root.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        dx = 0;
+      }, {passive:true});
+      root.addEventListener('touchmove', (e) => {
+        dx = e.touches[0].clientX - startX;
+      }, {passive:true});
+      root.addEventListener('touchend', () => {
+        if(Math.abs(dx) > 50){
+          dx < 0 ? next() : prev();
+        }
+      });
+
+      sliders.set(key, { goTo, next, prev });
+      render();
+    }
+
+    // Initialize all client sliders
+    ["mrklik","parama","kiddu","tokenminds","kucreatives"].forEach(setupSlider);
+  </script>
+</body>
+</html>
